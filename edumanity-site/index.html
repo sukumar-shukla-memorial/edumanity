@@ -1,67 +1,160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Edumanity | Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edumanity | Late Sukumar Datta & Late Sukla Datta Memorial Charity Trust</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; line-height: 1.6; }
-    header { background: #0f3d3e; color: #ffffff; padding: 3rem 1.25rem; text-align: center; }
-    header p { max-width: 680px; margin: 0.75rem auto 0; color: #d1fae5; }
-    main { max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; }
-    section { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; }
-    h1, h2 { margin-top: 0; color: #0f3d3e; }
-    header h1 { color: #ffffff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; background: #fcfdfd; }
-    a.btn { display: inline-block; margin-top: 0.75rem; background: #0f3d3e; color: #fff; text-decoration: none; padding: 0.6rem 1rem; border-radius: 6px; }
-    footer { text-align: center; color: #6b7280; font-size: 0.9rem; padding: 1.5rem 1rem 2.5rem; }
+    :root {
+      --primary: #0C4230;
+      --primary-light: #008240;
+      --accent: #D9531E;
+      --accent-hover: #BF3F10;
+      --dark: #1F2937;
+      --light: #F4F7F5;
+      --white: #FFFFFF;
+      --gray: #6B7280;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+    
+    /* Navigation */
+    header { background: var(--primary); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
+    .logo-area img { height: 52px; width: 52px; border-radius: 50%; border: 2px solid #FFD700; }
+    .logo-text h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; color: #FFF; }
+    .logo-text span { font-size: 0.72rem; color: #9AE6B4; display: block; font-weight: 400; }
+    nav { display: flex; align-items: center; gap: 1.5rem; }
+    nav a { color: #E2E8F0; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: #FFF; border-bottom: 2px solid #FFF; padding-bottom: 2px; }
+    .btn-donate { background: var(--accent); color: var(--white); padding: 0.65rem 1.25rem; border-radius: 4px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+    .btn-donate:hover { background: var(--accent-hover); }
+
+    /* Hero Section */
+    .hero { background: linear-gradient(135deg, #093124 0%, #0C4230 100%); color: var(--white); padding: 5rem 2rem; text-align: center; position: relative; }
+    .hero-content { max-width: 850px; margin: 0 auto; }
+    .hero-tag { display: inline-block; background: rgba(255,255,255,0.15); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 1px; color: #9AE6B4; }
+    .hero h2 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem; }
+    .hero p { font-size: 1.25rem; color: #D1FAE5; margin-bottom: 2rem; font-weight: 300; }
+    .hero-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: var(--white); padding: 0.9rem 1.8rem; font-weight: 700; text-decoration: none; border-radius: 4px; font-size: 1.05rem; }
+    .btn-secondary { background: transparent; border: 2px solid #FFF; color: #FFF; padding: 0.9rem 1.8rem; font-weight: 600; text-decoration: none; border-radius: 4px; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* Impact Bar */
+    .impact-bar { background: var(--primary-light); color: var(--white); padding: 1.5rem 2rem; text-align: center; }
+    .impact-bar p { font-size: 1.15rem; font-weight: 600; }
+
+    /* Main Content */
+    .section { padding: 4.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .text-center { text-align: center; }
+    .section-title { font-size: 2.2rem; color: var(--primary); font-weight: 800; margin-bottom: 1rem; }
+    .section-subtitle { color: var(--gray); max-width: 700px; margin: 0 auto 3rem auto; font-size: 1.1rem; }
+
+    /* Feature Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .card { background: var(--white); border-radius: 8px; border-top: 5px solid var(--primary-light); padding: 2.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 0.8rem; font-weight: 700; }
+    .card p { color: #4B5563; font-size: 0.95rem; }
+
+    /* Callout Section */
+    .callout-box { background: #E6F4EA; border-left: 6px solid var(--primary-light); padding: 2.5rem; border-radius: 0 8px 8px 0; margin-top: 2rem; display: flex; align-items: center; gap: 2rem; justify-content: space-between; }
+    .callout-text h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .callout-text p { color: #374151; }
+
+    /* Footer */
+    footer { background: #08261C; color: #9CA3AF; padding: 3rem 2rem; text-align: center; border-top: 4px solid var(--accent); }
+    footer p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+    footer a { color: #34D399; text-decoration: none; }
+    
+    @media (max-width: 768px) {
+      .nav-container { flex-direction: column; gap: 1rem; }
+      nav { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+      .hero h2 { font-size: 2rem; }
+      .callout-box { flex-direction: column; text-align: center; gap: 1rem; }
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>Edumanity</h1>
-    <p>An educational initiative of the <strong>Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust</strong>.</p>
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <img src="logo.png" alt="Edumanity Logo">
+        <div class="logo-text">
+          <h1>EDUMANITY</h1>
+          <span>Sukumar & Sukla Datta Memorial Charity Trust</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="governance.html">Governance</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-donate">Donate</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Memorial Trust &amp; Mission</h2>
-      <p>Established in loving memory of Late Sukumar Datta and Late Sukla Datta, our charity trust supports equitable access to learning, mentorship, and foundational resources for students.</p>
-    </section>
-
-    <section id="programs">
-      <h2>Edumanity Programs</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Scholarships &amp; Aid</h3>
-          <p>Need-based support for tuition, books, and exam fees.</p>
-        </div>
-        <div class="card">
-          <h3>Learning Kits</h3>
-          <p>Essential study materials for underserved classrooms.</p>
-        </div>
-        <div class="card">
-          <h3>Mentorship</h3>
-          <p>Guidance for first-generation learners and career readiness.</p>
-        </div>
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">EDUMANITY INITIATIVE</span>
+      <h2>Supporting Education. Building Futures.</h2>
+      <p>“Every child deserves the opportunity to learn, grow, and build a better future.”</p>
+      <div class="hero-buttons">
+        <a href="donate.html" class="btn-primary">Support a Child’s Education</a>
+        <a href="about.html" class="btn-secondary">Learn About Our Legacy</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="governance">
-      <h2>Transparency &amp; Governance</h2>
-      <p>Managed by the Board of Trustees. Official registration, tax exemption, and annual reports will be published here once verified by the trust.</p>
-    </section>
+  <div class="impact-bar">
+    <div class="max-width: 1200px; margin: 0 auto;">
+      <p>Breaking the Cycle of Generational Poverty Through Inclusive Primary Education & Mentorship</p>
+    </div>
+  </div>
 
-    <section id="contact">
-      <h2>Contact &amp; Partnerships</h2>
-      <p>For inquiries, volunteering, or institutional partnerships, write to us:</p>
-      <a class="btn" href="mailto:contact@edumanity.org">Email contact@edumanity.org</a>
-    </section>
-  </main>
+  <section class="section">
+    <div class="text-center">
+      <h2 class="section-title">Who We Are</h2>
+      <p class="section-subtitle">
+        The Late Sukumar Datta & Late Sukla Datta Memorial Charity Trust is a registered, community-focused initiative dedicated to supporting orphans, destitutes, and economically marginalized children in West Bengal.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Our Core Focus</h3>
+        <p>Bridging educational inequalities by equipping children from struggling backgrounds with school supplies, learning materials, and sustained institutional support.</p>
+      </div>
+      <div class="card">
+        <h3>Empowering Orphans</h3>
+        <p>Ensuring parentless and destitute children never lose access to learning due to lack of funds, offering tuition assistance and mentorship.</p>
+      </div>
+      <div class="card">
+        <h3>Sustained Community Action</h3>
+        <p>Starting with targeted, resource-conscious programs in West Bengal, expanding steadily to create lasting institutional change.</p>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-text">
+        <h3>How You Can Transform a Life</h3>
+        <p>Your contribution directly provides books, school bags, uniforms, and essential mentorship to children who need it most.</p>
+      </div>
+      <a href="donate.html" class="btn-primary">Make an Impact Today</a>
+    </div>
+  </section>
 
   <footer>
-    &copy; Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust &middot; edumanity.org
+    <p>&copy; 2026 Late Sukumar Datta & Late Sukla Datta Memorial Charity Trust &bull; Edumanity Initiative</p>
+    <p>Registered Charity &bull; Email: <a href="mailto:sukumar.shukla.memorial@gmail.com">sukumar.shukla.memorial@gmail.com</a></p>
   </footer>
+
 </body>
 </html>
