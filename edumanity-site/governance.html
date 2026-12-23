@@ -1,86 +1,134 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Governance | Edumanity — Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governance | Edumanity — Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; line-height: 1.6; }
-    header { background: #0f3d3e; color: #ffffff; padding: 2.25rem 1.25rem; text-align: center; }
-    header h1 { margin: 0; color: #ffffff; font-size: 1.85rem; }
-    header p { max-width: 680px; margin: 0.5rem auto 0; color: #d1fae5; }
-    nav { background: #144e50; padding: 0.65rem 1rem; text-align: center; }
-    nav a { color: #ecfdf5; text-decoration: none; margin: 0 0.75rem; font-weight: 500; }
-    nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
-    main { max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; }
-    section { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; }
-    h2 { margin-top: 0; color: #0f3d3e; }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
-    th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid #e5e7eb; }
-    th { background: #f1f5f9; color: #0f3d3e; }
-    .notice { background: #fefce8; border: 1px solid #fde047; border-radius: 8px; padding: 0.9rem 1rem; color: #713f12; font-size: 0.95rem; }
-    footer { text-align: center; color: #6b7280; font-size: 0.9rem; padding: 1.5rem 1rem 2.5rem; }
+    :root {
+      --primary: #0C4230;
+      --primary-deep: #082B20;
+      --primary-light: #008240;
+      --accent: #D9531E;
+      --accent-hover: #BF3F10;
+      --dark: #1F2937;
+      --muted: #4B5563;
+      --light: #F7FAF8;
+      --white: #FFFFFF;
+      --border: #DCE5DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: var(--white); color: var(--dark); line-height: 1.65; }
+    a:focus-visible { outline: 3px solid #9AE6B4; outline-offset: 2px; border-radius: 3px; }
+
+    .topbar { background: var(--primary-deep); color: #D1FAE5; font-size: 0.85rem; padding: 0.5rem 2rem; }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .topbar a { color: #FFFFFF; text-decoration: none; font-weight: 500; }
+
+    header { background: var(--primary); padding: 1.05rem 2rem; position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
+    .logo-area img { height: 50px; width: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #E5C158; flex-shrink: 0; }
+    .logo-text h1 { font-size: 1.35rem; font-weight: 800; color: #FFF; line-height: 1.15; }
+    .logo-text span { font-size: 0.74rem; color: #B7E4C7; display: block; margin-top: 2px; }
+    nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+    nav a { color: #ECFDF5; text-decoration: none; font-weight: 500; font-size: 0.94rem; padding: 0.25rem 0; }
+    nav a:hover, nav a.active { color: #FFF; border-bottom: 2px solid #9AE6B4; }
+    .btn-donate { background: var(--accent); color: var(--white); padding: 0.6rem 1.15rem; border-radius: 5px; font-weight: 700; border-bottom: none !important; }
+    .btn-donate:hover { background: var(--accent-hover); }
+
+    .page-hero { background: linear-gradient(135deg, #082B20 0%, #0C4230 100%); color: #FFF; padding: 3.75rem 2rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .page-hero h2 { font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .page-hero p { color: #D1FAE5; max-width: 720px; }
+
+    .band { padding: 4rem 2rem; }
+    .band-alt { background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h3 { color: var(--primary); font-size: 1.45rem; margin-bottom: 1rem; }
+    p { color: var(--muted); margin-bottom: 1rem; }
+
+    .trustee-list { list-style: none; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--white); }
+    .trustee-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.25rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .trustee-list li:last-child { border-bottom: none; }
+    .trustee-role { font-weight: 600; color: var(--primary); }
+
+    .notes { padding-left: 1.25rem; color: var(--muted); }
+    .notes li { margin-bottom: 0.6rem; }
+
+    footer { background: var(--primary-deep); color: #CBD5E1; padding: 2.75rem 2rem; text-align: center; border-top: 4px solid var(--accent); }
+    footer a { color: #6EE7B7; text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .nav-container { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust</span>
+      <span>Email: <a href="mailto:contact@edumanity.org">contact@edumanity.org</a></span>
+    </div>
+  </div>
+
   <header>
-    <h1>Board &amp; Governance</h1>
-    <p>Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation &middot; Edumanity</p>
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <img src="logo.png" alt="Edumanity Logo">
+        <div class="logo-text">
+          <h1>EDUMANITY</h1>
+          <span>Sukumar &amp; Sukla Datta Memorial Charity Trust</span>
+        </div>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="governance.html" class="active">Governance</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-donate">Donate</a>
+      </nav>
+    </div>
   </header>
 
-  <nav aria-label="Primary navigation">
-    <a href="index.html">Home</a>
-    <a href="governance.html" aria-current="page">Governance</a>
-    <a href="donate.html">Donate</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+  <section class="page-hero">
+    <div class="container">
+      <h2>Governance</h2>
+      <p>Our trust is governed by a Board of Trustees overseeing programmatic and financial stewardship.</p>
+    </div>
+  </section>
 
-  <main>
-    <section>
-      <h2>Current Board Members</h2>
-      <p class="notice">
-        <strong>Placeholder notice:</strong> Replace the bracketed member entries below only with details approved by the Board of Trustees before publishing to <code>edumanity.org</code>.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Member Name</th>
-            <th>Role / Designation</th>
-            <th>Focus Area</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>[Trustee Name 1]</td>
-            <td>[Managing Trustee / Chair]</td>
-            <td>Trust oversight, memorial stewardship</td>
-          </tr>
-          <tr>
-            <td>[Trustee Name 2]</td>
-            <td>[Secretary]</td>
-            <td>Records, compliance, coordination</td>
-          </tr>
-          <tr>
-            <td>[Trustee Name 3]</td>
-            <td>[Treasurer]</td>
-            <td>Accounting, banking, audit readiness</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Oversight &amp; Disclosures</h2>
-      <ul>
-        <li><strong>Initiative stewardship:</strong> Edumanity operates under the oversight of the Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation.</li>
-        <li><strong>Registration &amp; tax status:</strong> Official registration numbers and applicable exemption certificates will be posted once verified by the trustees.</li>
-        <li><strong>Governance inquiries:</strong> For board or compliance questions, write to <a href="mailto:contact@edumanity.org">contact@edumanity.org</a>.</li>
+  <section class="band">
+    <div class="container">
+      <h3>Board of Trustees</h3>
+      <ul class="trustee-list">
+        <li><span>1. Ms. Arundhati Basu</span><span class="trustee-role">Managing Trustee</span></li>
+        <li><span>2. Mr. Shreyan Basu</span><span class="trustee-role">Member Trustee</span></li>
+        <li><span>3. Ms. M. V. Varsa (Basu)</span><span class="trustee-role">Member Trustee</span></li>
+        <li><span>4. Mr. Asok Kumar Majumder</span><span class="trustee-role">Member Trustee</span></li>
+        <li><span>5. Mr. Sandip Kumar Dutta</span><span class="trustee-role">Member Trustee</span></li>
+        <li><span>6. Mr. Soumyakanti Datta</span><span class="trustee-role">Member Trustee</span></li>
+        <li><span>7. Ms. Indrani Chakraborty Basu</span><span class="trustee-role">Member Trustee</span></li>
       </ul>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="container">
+      <h3>Meetings &amp; Record Keeping</h3>
+      <ul class="notes">
+        <li><strong>Board Meetings:</strong> The Board of Trustees met monthly at the beginning, with a proposal for quarterly meetings to review programmatic and financial progress.</li>
+        <li><strong>Documentation &amp; Compliance:</strong> All documents are strictly maintained. For FY 2025–2026, the yearly audit and income tax (IT) return have been completed for financial transparency.</li>
+      </ul>
+    </div>
+  </section>
 
   <footer>
-    &copy; Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation &middot; edumanity.org
+    <div class="container">
+      <p>&copy; 2026 Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust &bull; <a href="contact.html">Contact</a></p>
+    </div>
   </footer>
+
 </body>
 </html>
