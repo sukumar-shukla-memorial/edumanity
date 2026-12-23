@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs & Work Area | Edumanity - Memorial Charity Trust</title>
+  <style>
+    :root {
+      --primary: #0C4230;
+      --primary-light: #008240;
+      --accent: #D9531E;
+      --dark: #1F2937;
+      --light: #F4F7F5;
+      --white: #FFFFFF;
+      --gray: #4B5563;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+    
+    header { background: var(--primary); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
+    .logo-area img { height: 52px; width: 52px; border-radius: 50%; border: 2px solid #FFD700; }
+    .logo-text h1 { font-size: 1.4rem; font-weight: 800; color: #FFF; }
+    .logo-text span { font-size: 0.72rem; color: #9AE6B4; display: block; font-weight: 400; }
+    nav { display: flex; align-items: center; gap: 1.5rem; }
+    nav a { color: #E2E8F0; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    nav a:hover, nav a.active { color: #FFF; border-bottom: 2px solid #FFF; padding-bottom: 2px; }
+    .btn-donate { background: var(--accent); color: var(--white); padding: 0.65rem 1.25rem; border-radius: 4px; font-weight: 700; text-decoration: none; }
+
+    .page-title-banner { background: #093124; color: var(--white); padding: 3.5rem 2rem; text-align: center; }
+    .page-title-banner h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .page-title-banner p { color: #9AE6B4; font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+
+    .container { max-width: 1100px; margin: 3rem auto; padding: 0 1.5rem; }
+    
+    .timeline { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 4rem; }
+    .phase-card { background: var(--white); border-radius: 8px; border-left: 6px solid var(--primary-light); padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+    .phase-badge { display: inline-block; background: #E6F4EA; color: var(--primary-light); padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .phase-card h3 { color: var(--primary); font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .phase-card p { color: var(--gray); margin-bottom: 0.8rem; }
+    .phase-card ul { list-style: square; padding-left: 20px; color: var(--gray); }
+    .phase-card ul li { margin-bottom: 0.4rem; }
+
+    .beneficiaries-section { background: var(--primary); color: var(--white); padding: 3rem; border-radius: 8px; margin-bottom: 3rem; }
+    .beneficiaries-section h2 { font-size: 1.8rem; margin-bottom: 1rem; color: #FFF; }
+    .beneficiaries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .b-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 6px; }
+    .b-card h4 { font-size: 1.2rem; margin-bottom: 0.6rem; color: #FFD700; }
+    .b-card p { color: #D1FAE5; font-size: 0.95rem; }
+
+    footer { background: #08261C; color: #9CA3AF; padding: 3rem 2rem; text-align: center; border-top: 4px solid var(--accent); }
+    footer a { color: #34D399; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .nav-container { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <img src="logo.png" alt="Edumanity Logo">
+        <div class="logo-text">
+          <h1>EDUMANITY</h1>
+          <span>Sukumar & Sukla Datta Memorial Charity Trust</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html" class="active">Programs</a>
+        <a href="governance.html">Governance</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn-donate">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-title-banner">
+    <h1>Our Programs & Focus Areas</h1>
+    <p>A phased, targeted educational roadmap reaching vulnerable communities in West Bengal.</p>
+  </div>
+
+  <div class="container">
+    <div class="timeline">
+      <div class="phase-card">
+        <span class="phase-badge">IMMEDIATE ACTION &bull; CURRENT FOCUS</span>
+        <h3>Essential Learning Materials Distribution</h3>
+        <p>Using our initial trust funding, we target the immediate, tangible needs of students facing imminent school dropout due to financial lack:</p>
+        <ul>
+          <li>Provision of foundational curriculum textbooks and academic reading material.</li>
+          <li>Distribution of complete stationery kits, durable school bags, notebooks, and writing materials.</li>
+          <li>Addressing basic student requirements prior to the academic term start.</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <span class="phase-badge">PROGRESSIVE EXPANSION</span>
+        <h3>Sustained Educational & Financial Support</h3>
+        <p>As partnerships and trust resources expand, our structured program will introduce:</p>
+        <ul>
+          <li><strong>Direct Tuition & Academic Assistance:</strong> Subsidizing tuition, examination, and laboratory fees for deserving secondary students.</li>
+          <li><strong>School Retention Programs:</strong> Helping vulnerable families address the hidden costs of basic schooling to prevent child dropout.</li>
+          <li><strong>Merit-and-Need Based Financial Aid:</strong> Monthly or term-based stipends for deserving students seeking higher studies, subject to verification and fund availability.</li>
+          <li><strong>Skill & Learning Awareness:</strong> Organizing community workshops, basic literacy camps, and foundational vocational readiness sessions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="beneficiaries-section">
+      <h2>Who We Serve (Our Beneficiaries)</h2>
+      <p>Edumanity focuses exclusively on the most vulnerable demographics who have minimal access to institutional protection:</p>
+      <div class="beneficiaries-grid">
+        <div class="b-card">
+          <h4>Orphans & Parentless Children</h4>
+          <p>Children without parental guardians, ensuring they remain in stable school environments with continuous material and academic backing.</p>
+        </div>
+        <div class="b-card">
