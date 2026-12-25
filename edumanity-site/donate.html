@@ -1,59 +1,163 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contribute &amp; Donate | Edumanity — Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate | Edumanity — Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; line-height: 1.6; }
-    header { background: #0f3d3e; color: #ffffff; padding: 2.25rem 1.25rem; text-align: center; }
-    header h1 { margin: 0; color: #ffffff; font-size: 1.85rem; }
-    header p { max-width: 680px; margin: 0.5rem auto 0; color: #d1fae5; }
-    nav { background: #144e50; padding: 0.65rem 1rem; text-align: center; }
-    nav a { color: #ecfdf5; text-decoration: none; margin: 0 0.75rem; font-weight: 500; }
-    nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
-    main { max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; }
-    section { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; }
-    h2 { margin-top: 0; color: #0f3d3e; }
-    .status-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 1rem; color: #14532d; }
-    a.btn { display: inline-block; margin-top: 0.75rem; background: #0f3d3e; color: #ffffff; text-decoration: none; padding: 0.65rem 1.1rem; border-radius: 6px; font-weight: 500; }
-    footer { text-align: center; color: #6b7280; font-size: 0.9rem; padding: 1.5rem 1rem 2.5rem; }
+    :root {
+      --primary: #0C4230;
+      --primary-deep: #082B20;
+      --primary-light: #008240;
+      --accent: #D9531E;
+      --accent-hover: #BF3F10;
+      --dark: #1F2937;
+      --muted: #4B5563;
+      --light: #F7FAF8;
+      --tint: #EAF3ED;
+      --white: #FFFFFF;
+      --border: #DCE5DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: var(--white); color: var(--dark); line-height: 1.65; }
+    a:focus-visible { outline: 3px solid #9AE6B4; outline-offset: 2px; border-radius: 3px; }
+
+    /* Header & Navigation (matches index.html, governance.html, contact.html) */
+    header { background: var(--primary); padding: 1.05rem 2rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); }
+    .logo-area img { height: 50px; width: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #E5C158; flex-shrink: 0; }
+    .logo-text h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.4px; color: #FFF; line-height: 1.15; }
+    .logo-text span { font-size: 0.74rem; color: #B7E4C7; display: block; margin-top: 2px; }
+    nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+    nav a { color: #ECFDF5; text-decoration: none; font-weight: 500; font-size: 0.94rem; padding: 0.25rem 0; }
+    nav a:hover, nav a.active { color: #FFF; border-bottom: 2px solid #9AE6B4; }
+    .btn-donate { background: var(--accent); color: var(--white); padding: 0.6rem 1.15rem; border-radius: 5px; font-weight: 700; text-decoration: none; border-bottom: none !important; }
+    .btn-donate:hover { background: var(--accent-hover); }
+
+    /* Page Hero */
+    .page-hero { background: linear-gradient(135deg, #082B20 0%, #0C4230 65%, #12563F 100%); color: #FFF; padding: 4rem 2rem; }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .page-hero h2 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .page-hero p { color: #D1FAE5; max-width: 720px; font-size: 1.08rem; }
+
+    /* Sections */
+    .band { padding: 4.25rem 2rem; }
+    .band-alt { background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem; }
+    .section-card:last-child { margin-bottom: 0; }
+    .kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-light); font-weight: 700; margin-bottom: 0.45rem; }
+    h3 { color: var(--primary); font-size: 1.45rem; font-weight: 800; margin-bottom: 0.7rem; }
+    p { color: var(--muted); margin-bottom: 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    ul { padding-left: 1.25rem; color: var(--muted); margin-top: 0.35rem; }
+    li { margin-bottom: 0.45rem; }
+    a.inline-link { color: var(--primary); font-weight: 600; text-decoration: none; }
+    a.inline-link:hover { text-decoration: underline; }
+
+    .status-note { background: var(--tint); border-left: 4px solid var(--primary-light); padding: 1rem 1.2rem; border-radius: 6px; color: var(--primary); font-weight: 500; margin-top: 0.75rem; }
+    .btn-primary { display: inline-block; margin-top: 0.85rem; background: var(--accent); color: var(--white); padding: 0.75rem 1.35rem; border-radius: 5px; font-weight: 700; text-decoration: none; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* Footer */
+    footer { background: var(--primary-deep); color: #CBD5E1; padding: 3rem 2rem; text-align: center; border-top: 4px solid var(--accent); }
+    footer p { font-size: 0.92rem; margin-bottom: 0.5rem; }
+    footer a { color: #6EE7B7; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .nav-container { flex-direction: column; align-items: flex-start; }
+      .page-hero h2 { font-size: 1.9rem; }
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>Donations &amp; Contributions</h1>
-    <p>Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation &middot; Edumanity</p>
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <img src="logo.png" alt="Edumanity Logo">
+        <div class="logo-text">
+          <h1>EDUMANITY</h1>
+          <span>Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust</span>
+        </div>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="programs.html">Programs</a>
+        <a href="governance.html">Governance</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="active btn-donate">Donate</a>
+      </nav>
+    </div>
   </header>
 
-  <nav aria-label="Primary navigation">
-    <a href="index.html">Home</a>
-    <a href="governance.html">Governance</a>
-    <a href="donate.html" aria-current="page">Donate</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+  <section class="page-hero">
+    <div class="container">
+      <h2>Support Edumanity</h2>
+      <p>Ways to learn about contributing to the Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust.</p>
+    </div>
+  </section>
 
-  <main>
-    <section>
-      <h2>Online Donations Status</h2>
-      <div class="status-box">
-        <p style="margin: 0;">
-          <strong>Online donations are not yet open.</strong> Our contribution, receipting, and compliance policies are currently being finalized among the board members.
+  <section class="band">
+    <div class="container">
+      <div class="section-card">
+        <div class="kicker">Financial Contributions</div>
+        <h3>Donate to Charity Account</h3>
+        <div class="status-note">
+          Online donations are not yet open. Contribution, receipting, and compliance policies are currently being finalized among the board members.
+        </div>
+        <p style="margin-top: 1rem;">
+          If you wish to contribute to the cause, don&rsquo;t hesitate to write to <a class="inline-link" href="mailto:contact@edumanity.org">contact@edumanity.org</a>. Our trustees will share official guidance once policies and channels are formally in place.
+        </p>
+        <a class="btn-primary" href="mailto:contact@edumanity.org">Email contact@edumanity.org</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="container">
+      <div class="section-card">
+        <div class="kicker">Learning Materials</div>
+        <h3>Donate Books</h3>
+        <p>
+          Books can open doors for children who lack access to home libraries or study guides. If you would like to coordinate a book contribution, please reach out to <a class="inline-link" href="mailto:contact@edumanity.org">contact@edumanity.org</a> with details on titles, subjects, and quantities.
+        </p>
+        <ul>
+          <li>School textbooks, dictionaries, atlases, and foundational workbooks in current curricula</li>
+          <li>Illustrated storybooks and age-appropriate reading material for primary and secondary learners</li>
+          <li>Clean, intact copies with readable pages and no missing chapters</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <div class="kicker">Dignified Giving</div>
+        <h3>Donate Clothes</h3>
+        <p>
+          Please kindly respect humanity and send clothes that are in fair, clean, and wearable condition&mdash;items you would feel comfortable offering to a neighbor or family member.
+        </p>
+        <p>
+          Before dispatching anything, write to <a class="inline-link" href="mailto:contact@edumanity.org">contact@edumanity.org</a> so our team can confirm current seasonal needs and coordination details.
         </p>
       </div>
-    </section>
 
-    <section>
-      <h2>Wish to Contribute to the Cause?</h2>
-      <p>
-        If you wish to contribute to the cause, don't hesitate to write to <a href="mailto:contact@edumanity.org">contact@edumanity.org</a>. Our trustees will share official next steps once policies and channels are formally in place.
-      </p>
-      <a class="btn" href="mailto:contact@edumanity.org">Email contact@edumanity.org</a>
-    </section>
-  </main>
+      <div class="section-card">
+        <div class="kicker">Vouchers &amp; Credits</div>
+        <h3>Donate Coupons</h3>
+        <p>
+          If you have any coupons related to online courses or established e-commerce platforms that can be redeemed to help the cause of the charity, please email <a class="inline-link" href="mailto:contact@edumanity.org">contact@edumanity.org</a> with the voucher details, terms, and expiry date.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    &copy; Late Sukumar Datta &amp; Late Sukla Datta Memorial Foundation &middot; edumanity.org
+    <div class="container">
+      <p>&copy; 2026 Late Sukumar Datta &amp; Late Sukla Datta Memorial Charity Trust &bull; Edumanity Initiative</p>
+      <p>Official Contact: <a href="mailto:contact@edumanity.org">contact@edumanity.org</a> &bull; <a href="governance.html">Governance</a></p>
+    </div>
   </footer>
+
 </body>
 </html>
